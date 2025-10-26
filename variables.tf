@@ -122,3 +122,17 @@ variable "web_backend_groups" {
     description = "List of instance group self_links (zonal IGs) or NEG self_links to use as backends. Each backend must expose a named port 'http' if using instance groups."
     default     = []
 }
+
+variable "autoscaler_app_min" {
+    type        = number
+    default     = 1
+    description = "The minimum number of instances in the app instance group autoscaler"
+  
+}
+
+variable "autoscaler_app_max" {
+    type        = number
+    default     = 3
+    description = "The maximum number of instances in the app instance group autoscaler"
+  
+}

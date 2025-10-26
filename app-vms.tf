@@ -78,3 +78,19 @@ resource "google_compute_instance_group_manager" "webapp" {
         instance_template = google_compute_instance_template.webapp.self_link
     }
 }
+
+resource "google_compute_autoscaler" "default" {
+  name   = "webapp-autoscaler"
+  zone   = "${var.gcp_region}-a"
+  target = google_compute_instance_group_manager.webapp.id
+
+  autoscaling_policy {
+    max_replicas    = var.autoscaler_app_max
+    min_replicas    = var.autoscaler_app_min
+    cooldown_period = 90
+
+    cpu_utilization {
+      target = 0.60
+    }
+  }
+}
