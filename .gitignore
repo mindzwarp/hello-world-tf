@@ -1,0 +1,11 @@
+**/.terraform/providers/*
+**/.terraform/modules/*
+.terraform/environment
+crash.log
+crash.*.log
+override.tf
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.DS_Store
