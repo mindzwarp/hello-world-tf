@@ -3,6 +3,8 @@ vpc_name               = "couch"
 app_vm_instance_type   = "e2-micro" # overriding the default - just an example ;)
 ssl_cert_tld           = "schnese.net"
 psc_ip_address         = "10.0.0.10"
+autoscaler_app_min     = 1
+autoscaler_app_max     = 3
 
 subnets = [
   # Things like bastion host or tiny-proxy (used to gke api access) belong in this subnet
